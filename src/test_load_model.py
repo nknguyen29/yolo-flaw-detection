@@ -18,11 +18,10 @@ transforms = transforms.Compose(
 
 dataset = datasets.ImageFolder("./data/test", transform=transforms)
 
-model = models.resnet18(pretrained=True)
-num_ftrs = model.fc.in_features
-model.fc = nn.Linear(num_ftrs, 2)
+model = models.resnet34(pretrained=True)
+model.fc = nn.Linear(512, 2)
 
-model.load_state_dict(torch.load("./output/mymodel.pth"))
+model.load_state_dict(torch.load("./output/resnet34.pth"))
 model.eval()
 
 y_pred = []
