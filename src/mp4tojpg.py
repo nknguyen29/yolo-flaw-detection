@@ -23,7 +23,7 @@ while True:
     if not ret:
         break
     
-    if frame_count%step == 0:
+    if frame_count%int(step) == 0:
         # Save the frame as an image
         cv2.imwrite(f'{output_folder}/scenea{frame_count}.jpg', frame)
 
