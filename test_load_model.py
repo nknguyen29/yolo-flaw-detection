@@ -15,9 +15,7 @@ transforms = transforms.Compose(
     ]
 )
 
-dataset = datasets.ImageFolder(
-    "/Users/karim/Desktop/HackathonCV/hackathonequipe3/data2", transform=transforms
-)
+dataset = datasets.ImageFolder("data/test", transform=transforms)
 
 model = models.resnet18(pretrained=True)
 num_ftrs = model.fc.in_features
@@ -39,10 +37,7 @@ for image, cls in dataset:
     cls = cls if cls == 1 else -1
     labels.append(cls)
 
-final = []
-final.append(preds)
-final.append(labels)
 
 print("label  pred")
-for i in range(len(final[0])):
+for i in range(len(preds)):
     print(str(labels[i]) + "   " + str(preds[i]))
