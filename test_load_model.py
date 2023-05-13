@@ -4,6 +4,7 @@ from torchvision import models
 import torch.nn as nn
 import torchvision.transforms as transforms
 import torchvision.datasets as datasets
+from sklearn.metrics import precision_score, recall_score, f1_score
 
 # Define the transforms to apply to the input images
 transforms = transforms.Compose(
@@ -15,29 +16,27 @@ transforms = transforms.Compose(
     ]
 )
 
-dataset = datasets.ImageFolder("data/test", transform=transforms)
+dataset = datasets.ImageFolder("./data/test", transform=transforms)
 
 model = models.resnet18(pretrained=True)
 num_ftrs = model.fc.in_features
 model.fc = nn.Linear(num_ftrs, 2)
 
-model.load_state_dict(
-    torch.load(
-        "/Users/karim/Desktop/HackathonCV/hackathonequipe3/src/binary_classifier.pth"
-    )
-)
+model.load_state_dict(torch.load("./output/mymodel.pth"))
 model.eval()
 
-preds = []
-labels = []
+y_pred = []
+y_true = [] 
 for image, cls in dataset:
+    y_true.append(cls)
     output = model(image.unsqueeze(0))
     pred = torch.sign(output[0])[1].item()
-    preds.append(pred)
-    cls = cls if cls == 1 else -1
-    labels.append(cls)
+    if pred == -1:
+        pred = 0
+    y_pred.append(pred)
+    
 
+print(f"{precision_score(y_true, y_pred)=}")
+print(recall_score(y_true, y_pred))
+print(f1_score(y_true, y_pred))
 
-print("label  pred")
-for i in range(len(preds)):
-    print(str(labels[i]) + "   " + str(preds[i]))
