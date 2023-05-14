@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-''' A simple Program for grabbing video from Baumer camera and converting it to opencv stream.
+''' A simple Program for grabbing video from webcam and converting it to opencv stream.
 '''
 
 import cProfile
@@ -12,7 +12,7 @@ from ultralytics import YOLO
 # output_file = sys.argv[1]
 # print(output_file)
 
-model = YOLO("./output/detect_flaws_2.pt")
+model = YOLO("./output/detect_flaws_2_v4.pt")
 line = [200,0,200,1400]
 counter = 0
 unactive_frames = 0
@@ -39,6 +39,7 @@ while True:
     
     print(f"{counter=}")
     ret, img = camera.read()
+    img = cv2.flip(img,1)
     res = model(img, verbose=False)
     if res[0].boxes:
         for box in res[0].boxes.xyxy:

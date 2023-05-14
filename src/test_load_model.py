@@ -5,7 +5,7 @@ import torch.nn as nn
 import torchvision.transforms as transforms
 import torchvision.datasets as datasets
 from sklearn.metrics import precision_score, recall_score, f1_score
-
+from ultralytics import YOLO
 # Define the transforms to apply to the input images
 transforms = transforms.Compose(
     [
@@ -16,12 +16,14 @@ transforms = transforms.Compose(
     ]
 )
 
-dataset = datasets.ImageFolder("./data/test", transform=transforms)
+dataset = datasets.ImageFolder("./data/psycle-yolo-v2/Images", transform=transforms)
 
-model = models.resnet34(pretrained=True)
-model.fc = nn.Linear(512, 2)
+model = models.resnet50(pretrained=True)
+# model.fc = nn.Linear(512, 2)
+num_ftrs = model.fc.in_features
+model.fc = nn.Linear(num_ftrs, 2)
 
-model.load_state_dict(torch.load("./output/resnet34.pth"))
+model.load_state_dict(torch.load("./output/resnet50_multiple_epoch3.pth"))
 model.eval()
 
 y_pred = []

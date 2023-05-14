@@ -1,0 +1,33 @@
+from ultralytics import YOLO
+import cv2
+import torch
+import matplotlib.pyplot as plt
+from torchvision import models
+import torch.nn as nn
+import torchvision.transforms as transforms
+import torchvision.datasets as datasets
+
+model = YOLO("./output/yoloPlusv1.pt")
+
+# result = model('./data/Images/NOK/new0.jpg')
+# print(result)
+
+transforms = transforms.Compose(
+    [
+        transforms.Resize((416, 416)),
+        transforms.ToTensor(),
+    ]
+)
+
+dataset = datasets.ImageFolder("./data/test", transform=transforms)
+
+# # Create a dataloader to iterate over the dataset
+dataloader = torch.utils.data.DataLoader(dataset, batch_size=1, shuffle=False)
+
+
+# Iterate over the dataset and make predictions using the YOLOv8 model
+for batch_idx, (data, _) in enumerate(dataloader):
+    # Make predictions using the YOLOv8 model
+    results = model.predict(data) 
+    # Print the results
+    print(results)

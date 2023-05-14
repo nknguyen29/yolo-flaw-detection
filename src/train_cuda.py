@@ -132,13 +132,16 @@ def k_fold_cross_validation(model, input_folder, num_epochs, lr, batch_size, num
 
 
 from torchvision import models
-model = models.resnet34(pretrained=True)
-model.fc = nn.Linear(512, 2)
+model = models.resnet50(pretrained=True)
+# model.fc = nn.Linear(512, 2)
+num_ftrs = model.fc.in_features
+model.fc = nn.Linear(num_ftrs, 2)
+
 
 model = model.to(device)
 
 nb_workers = 0
 # si CUDA
 
-k_fold_cross_validation(model, "./data/Images", num_epochs=3, lr=0.001, batch_size=10, num_workers=nb_workers, num_folds=2)
-torch.save(model.state_dict(), "./output/resnet34.pth")
+k_fold_cross_validation(model, "./data/psycle-yolo/Images", num_epochs=5, lr=0.001, batch_size=10, num_workers=nb_workers, num_folds=2)
+torch.save(model.state_dict(), "./output/resnet50_multiple_epoch3.pth")
